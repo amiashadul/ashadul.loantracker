@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লোন ট্র্যাকার — সোনালী ব্যাংক পার্সোনাল লোন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="css">
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17231c;--mute:#5d6b62;--line:#e1e6e2;--brand:#0d6b3a;--brand2:#e9f4ee;--gold:#c99a2e;--red:#b42318;--redbg:#fdecea;--ok:#0d6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#172019;--ink:#e6ede8;--mute:#9aaba0;--line:#26332b;--brand:#3fb976;--brand2:#1b2d22;--gold:#e0b552;--red:#f97066;--redbg:#3a1a17;--ok:#3fb976}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 60px}
+header.top{background:var(--brand);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden}
+@media (prefers-color-scheme:dark){header.top{background:#11452a}}
+header.top h1{margin:0;font-size:19px;font-weight:700}
+header.top .sub{opacity:.85;font-size:13px}
+header.top .big{font-size:30px;font-weight:700;margin-top:8px;letter-spacing:.3px}
+header.top .lbl{font-size:13px;opacity:.85}
+header.top .stripe{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--gold);opacity:.25}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{background:var(--brand2);border-radius:12px;padding:10px}
+.stat .k{font-size:12px;color:var(--mute)}
+.stat .v{font-size:17px;font-weight:700}
+.stat.warn{background:var(--redbg)}.stat.warn .v{color:var(--red)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:var(--gold)}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row1{margin-bottom:10px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn{background:var(--brand);color:#fff}
+.btn2{background:var(--brand2);color:var(--brand)}
+.btnr{background:var(--redbg);color:var(--red)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:540px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--line);padding:7px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 6px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.int td{color:var(--mute)}
+tr.pay td.cr{color:var(--ok);font-weight:600}
+tr.acc td{font-style:italic;color:var(--gold)}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px}
+.p-ok{background:var(--brand2);color:var(--ok)}.p-due{background:var(--redbg);color:var(--red)}.p-up{background:var(--line);color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:14px;z-index:9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:8}
+.modal .card{max-width:360px;width:100%}
+.plist .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plist .it:last-child{border:0}
+.muted{color:var(--mute)}
+.accbar{margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;white-space:nowrap;font-weight:500}
+.chip small{font-size:12px;color:var(--mute)}
+.chip.on{border-color:var(--brand);background:var(--brand2);color:var(--brand);font-weight:700}
+.chip.add{color:var(--brand);justify-content:center;border-style:dashed}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script id="state" type="application/json">{"accounts":[{"id":"acc1","loan":{"name":"Ashadul","acc":"1801048001774","amount":450000,"date":"2026-10-29","rate":12,"months":36,"emi":15000,"post":"Q","first":"2026-12-01","bank":"সোনালী ব্যাংক"},"pays":[{"id":"mx3xmejm5yz","date":"2026-10-31","amount":5000,"note":""},{"id":"mx3xmvs7qqs","date":"2026-11-14","amount":10000,"note":""},{"id":"mx3xnb35u4g","date":"2026-11-17","amount":5000,"note":""}]}]}</script>
+<script id="app">
+(function(){
+var S = JSON.parse(document.getElementById('state').textContent);
+var UI = {tab:'st', edit:false, confirm:null, saving:false, toast:'', cur:null};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function migrate(s){if(s&&s.accounts)return s;var a={id:uid(),loan:s?s.loan:null,pays:(s&&s.pays)||[]};return {accounts:[a]}}
+S=migrate(S);
+function CA(){var l=S.accounts;for(var i=0;i<l.length;i++)if(l[i].id===UI.cur)return l[i];if(!l.length)l.push({id:uid(),loan:null,pays:[]});UI.cur=l[0].id;return l[0]}
+function setCur(id){UI.cur=id;UI.tab='st';UI.edit=false;try{localStorage.setItem('sonali_loan_cur',id)}catch(e){}}
+try{var lc=localStorage.getItem('sonali_loan_cur');if(lc)UI.cur=lc}catch(e){}
+var ART = null, artReady = false;
+var IS_APP = !!window.AndroidApp;
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dn(s){var a=s.split('-').map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/864e5)}
+function ds(n){return new Date(n*864e5).toISOString().slice(0,10)}
+var BM=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
+function fd(n){var d=new Date(n*864e5);return String(d.getUTCDate()).padStart(2,'0')+' '+BM[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function tk(x){return (x<0?'-':'')+'৳'+Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function tk0(x){return '৳'+Math.round(x).toLocaleString('en-IN')}
+function r2(x){return Math.round(x*100)/100}
+function todayN(){var d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function addM(n,k){var d=new Date(n*864e5),y=d.getUTCFullYear(),m=d.getUTCMonth()+k,day=d.getUTCDate();y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Math.round(Date.UTC(y,m,Math.min(day,last))/864e5)}
+function emiOf(P,rate,n){var r=rate/1200;if(!n)return 0;if(!r)return P/n;var f=Math.pow(1+r,n);return P*r*f/(f-1)}
+
+/* ---------- core calculation (bank style: daily balance, periodic posting) ---------- */
+function compute(asOf){
+  var L=CA().loan, d0=dn(L.date), P=+L.amount, r=+L.rate/100;
+  var ev=[];
+  CA().pays.forEach(function(p){ev.push({d:dn(p.date),t:'pay',amt:+p.amount,note:p.note,id:p.id})});
+  var lastPay=ev.reduce(function(m,e){return Math.max(m,e.d)},0);
+  var end=Math.max(asOf,lastPay);
+  // posting dates: start of day after period end
+  var dt=new Date(d0*864e5),y=dt.getUTCFullYear(),m=dt.getUTCMonth();
+  while(true){m++;if(m>11){m=0;y++}var n=Math.round(Date.UTC(y,m,1)/864e5);if(n>end)break;if(L.post==='Q'&&m%3!==0)continue;if(n>d0)ev.push({d:n,t:'post'})}
+  ev.sort(function(a,b){return a.d-b.d||(a.t==='post'?-1:1)});
+  var bal=P,acc=0,last=d0,rows=[],tInt=0,tPaid=0,cnt=0,prevPost=d0;
+  rows.push({d:d0,cls:'disb',part:'ঋণ বিতরণ (Loan Disbursed)',dr:P,cr:0,bal:P});
+  ev.forEach(function(e){
+    if(bal>0)acc+=bal*r/365*(e.d-last);
+    last=e.d;
+    if(e.t==='post'){var a=r2(acc);acc=0;if(a>0){bal=r2(bal+a);tInt+=a;rows.push({d:e.d-1,cls:'int',part:'সুদ চার্জ ('+fd(prevPost)+' – '+fd(e.d-1)+')',dr:a,cr:0,bal:bal})}prevPost=e.d}
+    else{bal=r2(bal-e.amt);tPaid+=e.amt;cnt++;rows.push({d:e.d,cls:'pay',part:'কিস্তি জমা'+(e.note?' — '+e.note:''),dr:0,cr:e.amt,bal:bal,future:e.d>asOf,id:e.id})}
+  });
+  if(bal>0)acc+=bal*r/365*(end+1-last);
+  acc=r2(acc);
+  return {rows:rows,bal:bal,acc:acc,payoff:r2(Math.max(0,bal+acc)),tInt:tInt,tPaid:tPaid,cnt:cnt,end:end,prevPost:prevPost};
+}
+function schedule(){
+  var L=CA().loan,P=+L.amount,n=+L.months,emi=+L.emi||emiOf(P,+L.rate,n),r=+L.rate/1200,d0=dn(L.date),bal=P,out=[],cum=0;
+  var f1=L.first?dn(L.first):addM(d0,1);
+  for(var k=1;k<=n&&bal>0.005;k++){var dk=addM(f1,k-1),i=k===1?bal*(+L.rate/100)/365*(f1-d0):bal*r,pr=Math.min(emi-i,bal),e=k===n?bal+i:emi;if(k===n)pr=bal;bal=bal-pr;cum+=e;out.push({k:k,d:dk,emi:e,i:i,p:pr,bal:Math.max(0,bal),cum:cum})}
+  return out;
+}
+
+/* ---------- PDF / CSV export ---------- */
+var DL=null, libsP=null;
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function getLibs(){if(!libsP)libsP=Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(function(e){libsP=null;throw e});return libsP}
+function stmtRows(c){var rs=c.rows.map(function(r){return [fd(r.d),r.part,r.dr?tk(r.dr):'',r.cr?tk(r.cr):'',tk(r.bal)+(r.bal>0?' Dr':'')]});
+  if(c.acc>0)rs.push([fd(c.end),'জমাকৃত সুদ (এখনো চার্জ হয়নি)',tk(c.acc),'',tk(c.payoff)+' Dr']);return rs}
+function pdfPages(){
+  var L=CA().loan,T=todayN(),c=compute(T),rs=stmtRows(c),pages=[],first=20,per=30,i=0;
+  var chunks=[rs.slice(0,first)];for(i=first;i<rs.length;i+=per)chunks.push(rs.slice(i,i+per));
+  var ps='width:794px;height:1123px;padding:44px 46px;background:#fff;color:#111;font-family:\'Hind Siliguri\',sans-serif;font-size:12.5px;line-height:1.45;position:relative;box-sizing:border-box';
+  var th='<tr style="background:#0d6b3a;color:#fff"><th style="text-align:left;padding:6px">তারিখ</th><th style="text-align:left;padding:6px">বিবরণ</th><th style="text-align:right;padding:6px">ডেবিট (Dr)</th><th style="text-align:right;padding:6px">ক্রেডিট (Cr)</th><th style="text-align:right;padding:6px">ব্যালেন্স</th></tr>';
+  chunks.forEach(function(ch,pi){
+    var h='<div style="'+ps+'">';
+    if(pi===0){
+      h+='<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0d6b3a;padding-bottom:10px;margin-bottom:12px"><div><div style="font-size:22px;font-weight:700;color:#0d6b3a">লোন অ্যাকাউন্ট স্টেটমেন্ট</div><div style="color:#555">'+esc(L.bank||'সোনালী ব্যাংক')+' — লোন (ব্যক্তিগত হিসাব)</div></div><div style="text-align:right;color:#555">স্টেটমেন্টের তারিখ<br><b style="color:#111">'+fd(T)+'</b></div></div>';
+      var info=[['ঋণগ্রহীতা',esc(L.name||'—')],['অ্যাকাউন্ট নং',esc(L.acc||'—')],['লোনের পরিমাণ',tk(+L.amount)],['লোন নেওয়ার তারিখ',fd(dn(L.date))],['সুদের হার',esc(L.rate)+'% বার্ষিক'],['মেয়াদ',esc(L.months)+' মাস'],['মাসিক কিস্তি',tk(+L.emi||emiOf(+L.amount,+L.rate,+L.months))],['সুদ চার্জ',L.post==='Q'?'ত্রৈমাসিক':'মাসিক']];
+      h+='<table style="width:100%;border-collapse:collapse;margin-bottom:12px">';
+      for(var k=0;k<info.length;k+=2)h+='<tr><td style="padding:3px 0;color:#555;width:22%">'+info[k][0]+'</td><td style="padding:3px 0;font-weight:600;width:28%">'+info[k][1]+'</td><td style="padding:3px 0;color:#555;width:22%">'+info[k+1][0]+'</td><td style="padding:3px 0;font-weight:600">'+info[k+1][1]+'</td></tr>';
+      h+='</table><div style="display:flex;gap:8px;margin-bottom:14px">'+[['মোট জমা',tk(c.tPaid)+' ('+c.cnt+'টি)'],['মোট সুদ চার্জ',tk(c.tInt+c.acc)],['আজ পর্যন্ত মোট বাকি',tk(c.payoff)]].map(function(x,j){return '<div style="flex:1;background:'+(j===2?'#0d6b3a;color:#fff':'#e9f4ee')+';border-radius:8px;padding:8px 10px"><div style="font-size:11px;opacity:.8">'+x[0]+'</div><div style="font-size:16px;font-weight:700">'+x[1]+'</div></div>'}).join('')+'</div>';
+    }else{
+      h+='<div style="border-bottom:2px solid #0d6b3a;padding-bottom:6px;margin-bottom:10px;color:#555">লোন স্টেটমেন্ট — '+esc(L.name||'')+(L.acc?' · A/C '+esc(L.acc):'')+' (চলমান)</div>';
+    }
+    h+='<table style="width:100%;border-collapse:collapse">'+th;
+    ch.forEach(function(r,ri){h+='<tr style="background:'+(ri%2?'#f6f8f6':'#fff')+'">'+r.map(function(v,ci){return '<td style="padding:5px 6px;border-bottom:1px solid #e3e7e4;'+(ci>1?'text-align:right;white-space:nowrap;':'')+(ci===3&&v?'color:#0d6b3a;font-weight:600;':'')+'">'+esc(v)+'</td>'}).join('')+'</tr>'});
+    if(pi===chunks.length-1)h+='<tr style="font-weight:700;border-top:2px solid #0d6b3a"><td></td><td style="padding:6px">মোট</td><td style="padding:6px;text-align:right">'+tk(+L.amount+c.tInt+c.acc)+'</td><td style="padding:6px;text-align:right">'+tk(c.tPaid)+'</td><td style="padding:6px;text-align:right">'+tk(c.payoff)+'</td></tr>';
+    h+='</table>';
+    if(pi===chunks.length-1)h+='<p style="color:#666;font-size:11px;margin-top:14px">দৈনিক বকেয়ার উপর '+esc(L.rate)+'% ÷ ৩৬৫ হারে সুদ হিসাব করা। এটি ব্যক্তিগত হিসাব; ব্যাংকের চার্জ/এক্সাইজ ডিউটির কারণে ব্যাংকের স্টেটমেন্টের সাথে সামান্য পার্থক্য হতে পারে।</p>';
+    h+='<div style="position:absolute;bottom:24px;left:46px;right:46px;display:flex;justify-content:space-between;color:#888;font-size:11px"><span>তৈরি: '+fd(T)+'</span><span>পৃষ্ঠা '+(pi+1)+' / '+chunks.length+'</span></div></div>';
+    pages.push(h);
+  });
+  return pages;
+}
+function dlErr(e){var c=e&&e.code;if(c==='declined')flash('ডাউনলোড বাতিল হয়েছে');else if(c==='host_unavailable')flash('এই অ্যাপ থেকে সেভ হচ্ছে না — Chrome-এ খুলে চেষ্টা করুন');else if(c==='rate_limited')flash('একটু পরে আবার চেষ্টা করুন');else flash('ডাউনলোড হয়নি'+(c?' ('+c+')':''))}
+function printDoc(){
+  var pg=pdfPages();
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}.pg>div{height:1118px!important;overflow:hidden}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}<\/style></head><body>'+pg.map(function(p){return '<div class="pg">'+p+'</div>'}).join('')+'</body></html>';
+}
+function makePdf(){
+  if(IS_APP){try{AndroidApp.printHtml(printDoc());flash('প্রিন্ট স্ক্রিনে "Save as PDF" বা প্রিন্টার বেছে নিন')}catch(e){flash('প্রিন্ট খোলা যায়নি')}return}
+  if(UI.pdfBusy||!DL)return;UI.pdfBusy=true;render();
+  var host;
+  getLibs().then(function(){
+    host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;';host.innerHTML=pdfPages().join('');document.body.appendChild(host);
+    var pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),pages=host.children,chain=(document.fonts&&document.fonts.ready)||Promise.resolve();
+    Array.prototype.forEach.call(pages,function(pg,i){chain=chain.then(function(){return window.html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false})}).then(function(cv){if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,595.28,841.89)})});
+    return chain.then(function(){return pdf.output('blob')});
+  }).then(function(blob){if(host)host.remove();host=null;
+    return DL.save({filename:'loan-statement-'+(CA().loan.acc||'').replace(/[^\w-]/g,'')+'-'+ds(todayN())+'.pdf',data:blob}).then(function(){flash('PDF সেভ হয়েছে — খুলে প্রিন্ট করতে পারবেন')},dlErr);
+  },function(){flash('PDF তৈরি করা যায়নি — ইন্টারনেট চেক করুন')}).then(function(){if(host)host.remove();UI.pdfBusy=false;render()});
+}
+function makeCsv(){
+  if(!DL)return;var c=compute(todayN());
+  var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+  var lines=[['তারিখ','বিবরণ','ডেবিট','ক্রেডিট','ব্যালেন্স'].map(q).join(',')];
+  c.rows.forEach(function(r){lines.push([ds(r.d),r.part,r.dr||'',r.cr||'',r.bal].map(q).join(','))});
+  if(c.acc>0)lines.push([ds(c.end),'জমাকৃত সুদ (এখনো চার্জ হয়নি)',c.acc,'',c.payoff].map(q).join(','));
+  DL.save({filename:'loan-statement-'+ds(todayN())+'.csv',data:'﻿'+lines.join('\r\n')}).then(function(){flash('CSV সেভ হয়েছে')},dlErr);
+}
+
+function copyText(t,msg){
+  if(IS_APP){try{AndroidApp.copy(t);flash(msg||'কপি হয়েছে')}catch(e){flash('কপি করা যায়নি')}return}
+  try{navigator.clipboard.writeText(t).then(function(){flash(msg||'কপি হয়েছে')},function(){flash('কপি করা যায়নি')})}catch(err){flash('কপি করা যায়নি')}
+}
+function b64(data){return new Promise(function(res,rej){
+  if(typeof data==='string'){res(btoa(unescape(encodeURIComponent(data))));return}
+  var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(',')[1])};fr.onerror=rej;fr.readAsDataURL(data instanceof Blob?data:new Blob([data]))})}
+var APP_DL={save:function(o){return b64(o.data).then(function(d){var r=String(AndroidApp.saveFile(o.filename,d));if(r.indexOf('ok')===0){flash('Downloads ফোল্ডারে সেভ হয়েছে');return {status:'saved'}}throw {code:'unavailable',message:r}})}};
+/* ---------- backup / restore ---------- */
+function backupJson(){return JSON.stringify({app:'loan-tracker',version:1,saved:ds(todayN()),data:S},null,1)}
+function doRestore(txt){
+  var o;try{o=JSON.parse(txt)}catch(e){flash('ব্যাকআপ ঠিক নেই — পুরো কোড কপি করেছেন?');return}
+  if(o&&o.data)o=o.data;o=migrate(o);
+  if(!o||!o.accounts||!o.accounts.length||!o.accounts.every(function(a){return a&&a.id&&Array.isArray(a.pays)})){flash('ব্যাকআপে কোনো অ্যাকাউন্ট পাওয়া যায়নি');return}
+  UI.confirm={text:'বর্তমান সব তথ্যের বদলে ব্যাকআপের '+o.accounts.length+'টি অ্যাকাউন্ট বসবে।',yes:'হ্যাঁ, রিস্টোর',fn:function(){S=o;UI.restore=false;setCur(S.accounts[0].id);save('রিস্টোর হয়েছে')}};render();
+}
+
+/* ---------- save ---------- */
+function buildDoc(){
+  var css=document.getElementById('css').textContent, app=document.getElementById('app').textContent;
+  var json=JSON.stringify(S).replace(/</g,'\\u003c');
+  var head='\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+document.title.replace(/</g,'')+'<\/title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">\n';
+  return '<!DOCTYPE html>\n<html lang="bn">\n<head>'+head+'<style id="css">'+css+'</style>\n</head>\n<body>\n<div class="wrap" id="root"></div>\n<script id="state" type="application/json">'+json+'<\/script>\n<script id="app">'+app+'<\/script>\n</body>\n</html>';
+}
+function save(msg){
+  if(ART){
+    UI.saving=true;render();
+    ART.publish(buildDoc()).then(function(){UI.saving=false;flash(msg||'সেভ হয়েছে')}).catch(function(e){UI.saving=false;var c=String(e&&(e.code||e.message)||e);
+      if(/conflict/.test(c))flash('অন্য জায়গা থেকে আপডেট হয়েছে — রিলোড হচ্ছে');
+      else if(/not_granted|not_writer/.test(c))flash('এই ভিউ থেকে সেভ করার অনুমতি নেই');
+      else flash('সেভ হয়নি: '+c);render()});
+  }else{
+    try{localStorage.setItem('sonali_loan_state',JSON.stringify(S))}catch(e){}
+    flash((msg||'সেভ হয়েছে')+(IS_APP?'':' (এই ব্রাউজারে)'));render();
+  }
+}
+function flash(t){UI.toast=t;render();clearTimeout(flash._t);flash._t=setTimeout(function(){UI.toast='';render()},2200)}
+
+/* ---------- render ---------- */
+var root=document.getElementById('root');
+function render(){
+  var h='';
+  var cur=CA();h=accBar();if(!cur.loan||UI.edit){h+=setupView()}else{h+=mainView()}
+  if(UI.confirm)h+='<div class="modal"><div class="card"><h2>নিশ্চিত?</h2><p>'+esc(UI.confirm.text)+'</p><div class="btns"><button class="btnr" data-a="yes">'+(UI.confirm.yes||'হ্যাঁ, মুছুন')+'</button><button class="btn2" data-a="no">বাতিল</button></div></div></div>';
+  if(UI.editPay){var ep=CA().pays.filter(function(p){return p.id===UI.editPay})[0];
+    if(ep)h+='<div class="modal"><form class="card" id="editpay"><h2>জমা এডিট করুন</h2><div class="row1"><label>তারিখ</label><input name="date" type="date" required value="'+esc(ep.date)+'"></div><div class="row1"><label>টাকার পরিমাণ (৳)</label><input name="amount" type="number" step="0.01" min="0.01" required value="'+esc(ep.amount)+'"></div><div class="row1"><label>নোট</label><input name="note" maxlength="60" value="'+esc(ep.note)+'"></div><div class="btns"><button class="btn" type="submit">সেভ করুন</button><button class="btn2" type="button" data-a="closeedit">বাতিল</button><button class="btnr" type="button" data-a="del" data-id="'+esc(ep.id)+'">মুছুন</button></div></form></div>';}
+  if(UI.restore)h+='<div class="modal"><div class="card"><h2>ব্যাকআপ থেকে রিস্টোর</h2><div class="row1"><label>ব্যাকআপ ফাইল বেছে নিন</label><input type="file" id="rfile" accept=".json,application/json,text/plain"></div><div class="row1"><label>অথবা ব্যাকআপ কোড পেস্ট করুন</label><textarea id="rtext" rows="5" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:12px"></textarea></div><div class="btns"><button class="btn" data-a="dorestore">রিস্টোর করুন</button><button class="btn2" data-a="closerestore">বাতিল</button></div></div></div>';
+  if(UI.toast)h+='<div class="toast">'+esc(UI.toast)+'</div>';
+  root.innerHTML=h;
+}
+function setupView(){
+  var L=CA().loan||{name:'',acc:'',amount:'',date:ds(todayN()),rate:12,months:36,emi:'',post:'M',first:''};
+  return '<header class="top"><div class="stripe"></div><h1>লোন ট্র্যাকার</h1><div class="sub">প্রথমে লোনের তথ্য দিন</div></header>'+
+  '<form class="card" id="setup"><h2>লোনের তথ্য</h2>'+
+  '<div class="row"><div><label>ঋণগ্রহীতার নাম</label><input name="name" value="'+esc(L.name)+'"></div><div><label>লোন অ্যাকাউন্ট নং</label><input name="acc" value="'+esc(L.acc)+'"></div></div>'+
+  '<div class="row"><div><label>লোনের পরিমাণ (৳)</label><input name="amount" type="number" step="0.01" min="1" required value="'+esc(L.amount)+'"></div><div><label>লোন নেওয়ার তারিখ</label><input name="date" type="date" required value="'+esc(L.date)+'"></div></div>'+
+  '<div class="row"><div><label>সুদের হার (% বার্ষিক)</label><input name="rate" type="number" step="0.01" min="0" required value="'+esc(L.rate)+'"></div><div><label>মেয়াদ (মাস)</label><input name="months" type="number" min="1" required value="'+esc(L.months)+'"></div></div>'+
+  '<div class="row"><div><label>মাসিক কিস্তি (EMI) ৳ — খালি রাখলে হিসাব হবে</label><input name="emi" type="number" step="0.01" value="'+esc(L.emi)+'" placeholder="অটো"></div><div><label>সুদ চার্জ হয়</label><select name="post"><option value="M"'+(L.post==='M'?' selected':'')+'>প্রতি মাস শেষে</option><option value="Q"'+(L.post==='Q'?' selected':'')+'>প্রতি ৩ মাস (ত্রৈমাসিক)</option></select></div></div>'+
+  '<div class="row"><div><label>প্রথম কিস্তির তারিখ — খালি রাখলে ১ মাস পর</label><input name="first" type="date" value="'+esc(L.first||'')+'"></div><div><label>ব্যাংকের নাম</label><input name="bank" value="'+esc(L.bank||'সোনালী ব্যাংক')+'"></div></div>'+
+  '<p class="note">সুদ হিসাব: প্রতিদিনের বকেয়ার উপর (হার ÷ ৩৬৫), মাস/ত্রৈমাসিক শেষে মূল ঋণের সাথে যোগ — ব্যাংকের স্টেটমেন্টের মতো।</p>'+
+  '<div class="btns"><button class="btn" type="submit">সেভ করুন</button>'+(CA().loan||S.accounts.length>1?'<button class="btn2" type="button" data-a="cancel">বাতিল</button>':'')+'</div></form>';
+}
+function mainView(){
+  var L=CA().loan,T=todayN(),c=compute(T),sch=schedule(),emi=+L.emi||emiOf(+L.amount,+L.rate,+L.months);
+  var due=sch.filter(function(s){return s.d<=T});
+  var expected=due.length?due[due.length-1].cum:0;
+  var overdue=Math.max(0,expected-c.tPaid);
+  var next=null;for(var i=0;i<sch.length;i++){if(sch[i].cum>c.tPaid+0.5){next=sch[i];break}}
+  var pct=Math.min(100,Math.max(0,(1-c.payoff/(+L.amount))*100));
+  var closed=c.payoff<=0.5;
+  var h='<header class="top"><div class="stripe"></div><h1>'+esc(L.name||'পার্সোনাল লোন')+'</h1><div class="sub">'+esc(L.bank||'সোনালী ব্যাংক')+(L.acc?' · A/C '+esc(L.acc):'')+' · '+esc(L.rate)+'% · '+esc(L.months)+' মাস</div>'+
+    '<div class="lbl" style="margin-top:10px">'+(closed?'লোন পরিশোধিত ✓':'আজ পর্যন্ত মোট বাকি (সুদসহ)')+'</div><div class="big">'+tk(c.payoff)+'</div><div class="lbl">'+fd(T)+'</div></header>';
+  h+='<div class="card"><div class="grid">'+
+    st('লোনের পরিমাণ',tk0(+L.amount))+st('মোট জমা দিয়েছেন',tk0(c.tPaid)+' <span class="muted" style="font-size:12px">('+c.cnt+'টি)</span>')+
+    st('মোট সুদ চার্জ',tk0(c.tInt+c.acc))+st('মাসিক কিস্তি (EMI)',tk0(emi))+
+    st('পরবর্তী কিস্তি',next?fd(next.d):'—')+st('কিস্তি বাকি',Math.max(0,sch.length-due.length)+' মাস')+
+    st('বকেয়া কিস্তি (Overdue)',tk0(overdue),overdue>1)+st('লোন নেওয়ার তারিখ',fd(dn(L.date)))+
+    '</div><div class="bar"><div style="width:'+pct.toFixed(1)+'%"></div></div><div class="note" style="margin-top:4px">'+pct.toFixed(1)+'% পরিশোধ হয়েছে'+(UI.saving?' · সেভ হচ্ছে…':'')+(artReady&&!ART&&!IS_APP?' · ⚠ এই ভিউতে স্থায়ীভাবে সেভ হবে না, শুধু এই ব্রাউজারে':'')+'</div></div>';
+  h+='<form class="card" id="pay"><h2>কিস্তি জমা দিন</h2><div class="row"><div><label>তারিখ</label><input name="date" type="date" required value="'+ds(T)+'"></div><div><label>টাকার পরিমাণ (৳)</label><input name="amount" type="number" step="0.01" min="0.01" required value="'+r2(emi)+'"></div></div>'+
+    '<div class="row1"><label>নোট (ঐচ্ছিক — যেমন রসিদ নং)</label><input name="note" maxlength="60"></div><button class="btn" type="submit"'+(UI.saving?' disabled':'')+'>+ জমা যোগ করুন</button></form>';
+  h+='<div class="tabs">'+tb('st','ব্যাংক স্টেটমেন্ট')+tb('sc','কিস্তির তালিকা')+tb('pl','জমার হিসাব')+tb('set','সেটিংস')+'</div>';
+  if(UI.tab==='st'){
+    h+='<div class="card"><h2>লোন অ্যাকাউন্ট স্টেটমেন্ট</h2><div class="tw"><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th class="n">ডেবিট (Dr)</th><th class="n">ক্রেডিট (Cr)</th><th class="n">ব্যালেন্স</th></tr></thead><tbody>';
+    c.rows.forEach(function(r){h+='<tr class="'+r.cls+'"><td>'+fd(r.d)+'</td><td>'+esc(r.part)+(r.future?' <span class="pill p-up">ভবিষ্যৎ</span>':'')+(r.id?' <button class="btn2" style="padding:2px 8px;font-size:12px" data-a="editpay" data-id="'+esc(r.id)+'">✎ এডিট</button>':'')+'</td><td class="n">'+(r.dr?tk(r.dr):'')+'</td><td class="n cr">'+(r.cr?tk(r.cr):'')+'</td><td class="n">'+tk(r.bal)+(r.bal>0?' Dr':'')+'</td></tr>'});
+    if(c.acc>0)h+='<tr class="acc"><td>'+fd(c.end)+'</td><td>জমাকৃত সুদ (এখনো চার্জ হয়নি)</td><td class="n">'+tk(c.acc)+'</td><td></td><td class="n">'+tk(c.payoff)+' Dr</td></tr>';
+    h+='<tr class="tot"><td></td><td>মোট</td><td class="n">'+tk(+L.amount+c.tInt+c.acc)+'</td><td class="n">'+tk(c.tPaid)+'</td><td class="n">'+tk(c.payoff)+'</td></tr></tbody></table></div>'+
+      '<div class="btns" style="margin-top:10px">'+(DL?'<button class="btn" data-a="pdf"'+(UI.pdfBusy?' disabled':'')+'>'+(UI.pdfBusy?'PDF তৈরি হচ্ছে…':'⬇ PDF ডাউনলোড / প্রিন্ট')+'</button><button class="btn2" data-a="csv">⬇ Excel (CSV)</button>':'')+'<button class="btn2" data-a="copy">কপি করুন</button></div>'+(artReady&&!DL&&!IS_APP?'<p class="note">এই ভিউতে ডাউনলোড চালু নেই — Chrome বা কম্পিউটারের ব্রাউজারে খুলে PDF নিন।</p>':'')+'<p class="note">আজ লোন বন্ধ করতে আনুমানিক লাগবে <b>'+tk(c.payoff)+'</b>। ব্যাংকের চার্জ/এক্সাইজ ডিউটি থাকলে সামান্য পার্থক্য হতে পারে।</p></div>';
+  }else if(UI.tab==='sc'){
+    var paidCum=c.tPaid;
+    h+='<div class="card"><h2>কিস্তির তালিকা (EMI Schedule)</h2><div class="tw"><table><thead><tr><th>#</th><th>তারিখ</th><th class="n">কিস্তি</th><th class="n">সুদ</th><th class="n">আসল</th><th class="n">বাকি আসল</th><th>অবস্থা</th></tr></thead><tbody>';
+    sch.forEach(function(s){var stt=paidCum+0.5>=s.cum?'<span class="pill p-ok">পরিশোধিত</span>':(s.d<=T?'<span class="pill p-due">বকেয়া</span>':'<span class="pill p-up">আসন্ন</span>');
+      h+='<tr><td>'+s.k+'</td><td>'+fd(s.d)+'</td><td class="n">'+tk(s.emi)+'</td><td class="n">'+tk(s.i)+'</td><td class="n">'+tk(s.p)+'</td><td class="n">'+tk(s.bal)+'</td><td>'+stt+'</td></tr>'});
+    var ti=sch.reduce(function(a,s){return a+s.i},0);
+    h+='<tr class="tot"><td></td><td>মোট</td><td class="n">'+tk(+L.amount+ti)+'</td><td class="n">'+tk(ti)+'</td><td class="n">'+tk(+L.amount)+'</td><td></td><td></td></tr></tbody></table></div><p class="note">সময়মতো সব কিস্তি দিলে যেমন হবে তার পরিকল্পিত হিসাব। প্রকৃত বাকি দেখতে "ব্যাংক স্টেটমেন্ট" দেখুন।</p></div>';
+  }else if(UI.tab==='pl'){
+    var ps=CA().pays.slice().sort(function(a,b){return a.date<b.date?1:-1});
+    h+='<div class="card plist"><h2>জমার হিসাব ('+ps.length+'টি)</h2>'+(ps.length?'':'<p class="muted">এখনো কোনো কিস্তি যোগ করা হয়নি।</p>');
+    ps.forEach(function(p){h+='<div class="it"><div><b>'+tk(+p.amount)+'</b><div class="note">'+fd(dn(p.date))+(p.note?' · '+esc(p.note):'')+'</div></div><div class="btns"><button class="btn2" data-a="editpay" data-id="'+esc(p.id)+'">এডিট</button><button class="btnr" data-a="del" data-id="'+esc(p.id)+'">মুছুন</button></div></div>'});
+    h+='</div>';
+  }else{
+    h+='<div class="card"><h2>সেটিংস</h2><div class="btns"><button class="btn2" data-a="edit">লোনের তথ্য পরিবর্তন</button><button class="btnr" data-a="reset">এই অ্যাকাউন্ট মুছুন</button><button class="btn2" data-a="newacc">+ নতুন অ্যাকাউন্ট</button></div></div>'+
+      '<div class="card"><h2>ব্যাকআপ ও রিস্টোর</h2><p class="note" style="margin-top:0">সব অ্যাকাউন্টের তথ্য ব্যাকআপ নিয়ে রাখুন — নতুন ফোন বা অ্যাপে রিস্টোর করতে পারবেন।</p><div class="btns">'+(DL?'<button class="btn2" data-a="bfile">⬇ ব্যাকআপ ফাইল</button>':'')+'<button class="btn2" data-a="bcopy">ব্যাকআপ কোড কপি</button><button class="btn2" data-a="restore">রিস্টোর</button></div></div>';
+  }
+  return h;
+}
+function accBar(){
+  var cur=CA(),keep=UI.cur,tot=0,n=0,chips='';
+  S.accounts.forEach(function(x,i){var name=x.loan?(x.loan.name||'লোন')+(x.loan.acc?' · '+x.loan.acc:''):'নতুন অ্যাকাউন্ট',sub='';
+    if(x.loan){UI.cur=x.id;try{var c=compute(todayN());tot+=c.payoff;n++;sub=tk0(c.payoff)}catch(e){}}
+    chips+='<button class="chip'+(x.id===keep?' on':'')+'" data-a="acc" data-id="'+esc(x.id)+'"><span>'+esc(name)+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</button>'});
+  UI.cur=keep;
+  return '<div class="accbar"><div class="chips">'+chips+'<button class="chip add" data-a="newacc">+ নতুন অ্যাকাউন্ট</button></div>'+(n>1?'<div class="note" style="margin-top:4px">সব অ্যাকাউন্টে মোট বাকি: <b>'+tk(tot)+'</b></div>':'')+'</div>';
+}
+function st(k,v,w){return '<div class="stat'+(w?' warn':'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
+function tb(id,t){return '<button data-tab="'+id+'" class="'+(UI.tab===id?'on':'')+'">'+t+'</button>'}
+
+/* ---------- events ---------- */
+root.addEventListener('submit',function(e){
+  e.preventDefault();var f=new FormData(e.target);
+  if(e.target.id==='setup'){
+    var L={name:f.get('name').trim(),acc:f.get('acc').trim(),amount:+f.get('amount'),date:f.get('date'),rate:+f.get('rate'),months:+f.get('months'),emi:f.get('emi')?+f.get('emi'):'',post:f.get('post'),first:f.get('first')||'',bank:(f.get('bank')||'').trim()};
+    if(!L.emi)L.emi=r2(emiOf(L.amount,L.rate,L.months));
+    CA().loan=L;UI.edit=false;save('লোনের তথ্য সেভ হয়েছে');
+  }else if(e.target.id==='pay'){
+    var amt=+f.get('amount');if(!(amt>0))return;
+    CA().pays.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:f.get('date'),amount:r2(amt),note:f.get('note').trim()});
+    UI.tab='st';save('কিস্তি যোগ হয়েছে');
+  }else if(e.target.id==='editpay'){
+    var am=+f.get('amount');if(!(am>0))return;
+    CA().pays.forEach(function(p){if(p.id===UI.editPay){p.date=f.get('date');p.amount=r2(am);p.note=f.get('note').trim()}});
+    UI.editPay=null;save('জমা আপডেট হয়েছে');
+  }
+});
+root.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){UI.tab=b.dataset.tab;render();return}
+  var a=b.dataset.a;
+  if(a==='cancel'){if(!CA().loan&&S.accounts.length>1){var dead=CA().id;S.accounts=S.accounts.filter(function(x){return x.id!==dead});setCur(S.accounts[0].id)}UI.edit=false;render()}
+  else if(a==='edit'){UI.edit=true;render()}
+  else if(a==='editpay'){UI.editPay=b.dataset.id;render()}
+  else if(a==='closeedit'){UI.editPay=null;render()}
+  else if(a==='del'){var id=b.dataset.id;UI.editPay=null;UI.confirm={text:'এই জমাটি মুছে ফেলবেন?',fn:function(){CA().pays=CA().pays.filter(function(p){return p.id!==id});save('মুছে ফেলা হয়েছে')}};render()}
+  else if(a==='reset'){var cid=CA().id;UI.confirm={text:'এই অ্যাকাউন্ট ('+(CA().loan&&CA().loan.name||'')+') এবং এর সব জমার হিসাব মুছে যাবে।',fn:function(){S.accounts=S.accounts.filter(function(x){return x.id!==cid});if(!S.accounts.length)S.accounts.push({id:uid(),loan:null,pays:[]});setCur(S.accounts[0].id);save('অ্যাকাউন্ট মুছে ফেলা হয়েছে')}};render()}
+  else if(a==='acc'){setCur(b.dataset.id);render();window.scrollTo(0,0)}
+  else if(a==='newacc'){var na={id:uid(),loan:null,pays:[]};S.accounts.push(na);setCur(na.id);render();window.scrollTo(0,0)}
+  else if(a==='yes'){var fn=UI.confirm.fn;UI.confirm=null;fn()}
+  else if(a==='no'){UI.confirm=null;render()}
+  else if(a==='pdf'){makePdf()}
+  else if(a==='bfile'){DL.save({filename:'loan-backup-'+ds(todayN())+'.json',data:backupJson()}).then(function(r){if(!IS_APP)flash('ব্যাকআপ সেভ হয়েছে')},dlErr)}
+  else if(a==='bcopy'){copyText(backupJson(),'ব্যাকআপ কোড কপি হয়েছে')}
+  else if(a==='restore'){UI.restore=true;render()}
+  else if(a==='closerestore'){UI.restore=false;render()}
+  else if(a==='dorestore'){var fi=document.getElementById('rfile'),tx=document.getElementById('rtext').value.trim();
+    if(fi&&fi.files&&fi.files[0]){var fr=new FileReader();fr.onload=function(){UI.restore=false;doRestore(String(fr.result))};fr.readAsText(fi.files[0])}
+    else if(tx){UI.restore=false;doRestore(tx)}else flash('ফাইল বেছে নিন বা কোড পেস্ট করুন')}
+  else if(a==='csv'){makeCsv()}
+  else if(a==='copy'){
+    var c=compute(todayN()),lines=['তারিখ\tবিবরণ\tডেবিট\tক্রেডিট\tব্যালেন্স'];
+    c.rows.forEach(function(r){lines.push(fd(r.d)+'\t'+r.part+'\t'+(r.dr||'')+'\t'+(r.cr||'')+'\t'+r.bal)});
+    if(c.acc>0)lines.push(fd(c.end)+'\tজমাকৃত সুদ\t'+c.acc+'\t\t'+c.payoff);
+    copyText(lines.join('\n'));
+  }
+});
+
+/* ---------- boot ---------- */
+if(IS_APP){try{var la=JSON.parse(localStorage.getItem('sonali_loan_state')||'null');if(la){la=migrate(la);if(la.accounts&&la.accounts.length)S=la}}catch(e){}}
+else if(S.accounts.length===1&&!S.accounts[0].loan){try{var ls=JSON.parse(localStorage.getItem('sonali_loan_state')||'null');if(ls){ls=migrate(ls);if(ls.accounts.some(function(x){return x.loan}))S=ls}}catch(e){}}
+render();
+if(IS_APP){DL=APP_DL;artReady=true;render()}
+else (function boot(tries){
+  if(window.claude&&window.claude.use){
+    window.claude.use('downloads').then(function(x){DL=x;render()},function(){});
+    window.claude.use('artifact').then(function(x){ART=x;artReady=true;render()},function(){artReady=true;render()})}
+  else if(tries<30){setTimeout(function(){boot(tries+1)},100)}
+  else{artReady=true;render()}
+})(0);
+})();
+</script>
+</body>
+</html>
