@@ -15,22 +15,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14.3'
-
       - name: Build APK
         run: |
-          echo "== Repository files =="; ls -la
-          F=$(find . -name settings.gradle | head -n 1)
-          if [ -z "$F" ]; then echo "ERROR: settings.gradle file nei - project er file upload hoyni"; exit 1; fi
-          cd "$(dirname "$F")"
-          echo "== Project folder: $(pwd) =="; ls -la; ls -la app || true
-          gradle assembleRelease --no-daemon --stacktrace
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          bash ./gradlew assembleRelease --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: LoanTracker-APK
-          path: '**/app/build/outputs/apk/release/*.apk'
+          path: app/build/outputs/apk/release/*.apk
