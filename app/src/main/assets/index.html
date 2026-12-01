@@ -59,6 +59,15 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .plist .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .plist .it:last-child{border:0}
 .muted{color:var(--mute)}
+.dev{text-align:center;padding:22px 16px}
+.dev .av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--brand),#16a05a);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--brand2),0 0 0 6px var(--gold)}
+.dev .dname{font-size:20px;font-weight:700}
+.dev .ddeg{font-size:13.5px;color:var(--mute);margin:4px 0 14px}
+.dlist{display:flex;flex-direction:column;gap:8px;text-align:left}
+.ditem{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;word-break:break-all}
+.ditem small{display:block;font-size:12px;color:var(--mute)}
+.dic{width:36px;height:36px;flex:none;border-radius:50%;background:var(--brand2);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:18px}
+.dic.wa{background:#e3f7ea;color:#1a9e4b}
 .accbar{margin-bottom:10px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;white-space:nowrap;font-weight:500}
@@ -231,6 +240,7 @@ function render(){
   if(UI.confirm)h+='<div class="modal"><div class="card"><h2>নিশ্চিত?</h2><p>'+esc(UI.confirm.text)+'</p><div class="btns"><button class="btnr" data-a="yes">'+(UI.confirm.yes||'হ্যাঁ, মুছুন')+'</button><button class="btn2" data-a="no">বাতিল</button></div></div></div>';
   if(UI.editPay){var ep=CA().pays.filter(function(p){return p.id===UI.editPay})[0];
     if(ep)h+='<div class="modal"><form class="card" id="editpay"><h2>জমা এডিট করুন</h2><div class="row1"><label>তারিখ</label><input name="date" type="date" required value="'+esc(ep.date)+'"></div><div class="row1"><label>টাকার পরিমাণ (৳)</label><input name="amount" type="number" step="0.01" min="0.01" required value="'+esc(ep.amount)+'"></div><div class="row1"><label>নোট</label><input name="note" maxlength="60" value="'+esc(ep.note)+'"></div><div class="btns"><button class="btn" type="submit">সেভ করুন</button><button class="btn2" type="button" data-a="closeedit">বাতিল</button><button class="btnr" type="button" data-a="del" data-id="'+esc(ep.id)+'">মুছুন</button></div></form></div>';}
+  if(UI.devModal)h+='<div class="modal" data-a="closedev"><div style="max-width:380px;width:100%">'+devCard()+'<div style="text-align:center"><button class="btn" data-a="closedev">বন্ধ করুন</button></div></div></div>';
   if(UI.restore)h+='<div class="modal"><div class="card"><h2>ব্যাকআপ থেকে রিস্টোর</h2><div class="row1"><label>ব্যাকআপ ফাইল বেছে নিন</label><input type="file" id="rfile" accept=".json,application/json,text/plain"></div><div class="row1"><label>অথবা ব্যাকআপ কোড পেস্ট করুন</label><textarea id="rtext" rows="5" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:12px"></textarea></div><div class="btns"><button class="btn" data-a="dorestore">রিস্টোর করুন</button><button class="btn2" data-a="closerestore">বাতিল</button></div></div></div>';
   if(UI.toast)h+='<div class="toast">'+esc(UI.toast)+'</div>';
   root.innerHTML=h;
@@ -245,7 +255,8 @@ function setupView(){
   '<div class="row"><div><label>মাসিক কিস্তি (EMI) ৳ — খালি রাখলে হিসাব হবে</label><input name="emi" type="number" step="0.01" value="'+esc(L.emi)+'" placeholder="অটো"></div><div><label>সুদ চার্জ হয়</label><select name="post"><option value="M"'+(L.post==='M'?' selected':'')+'>প্রতি মাস শেষে</option><option value="Q"'+(L.post==='Q'?' selected':'')+'>প্রতি ৩ মাস (ত্রৈমাসিক)</option></select></div></div>'+
   '<div class="row"><div><label>প্রথম কিস্তির তারিখ — খালি রাখলে ১ মাস পর</label><input name="first" type="date" value="'+esc(L.first||'')+'"></div><div><label>ব্যাংকের নাম</label><input name="bank" value="'+esc(L.bank||'সোনালী ব্যাংক')+'"></div></div>'+
   '<p class="note">সুদ হিসাব: প্রতিদিনের বকেয়ার উপর (হার ÷ ৩৬৫), মাস/ত্রৈমাসিক শেষে মূল ঋণের সাথে যোগ — ব্যাংকের স্টেটমেন্টের মতো।</p>'+
-  '<div class="btns"><button class="btn" type="submit">সেভ করুন</button>'+(CA().loan||S.accounts.length>1?'<button class="btn2" type="button" data-a="cancel">বাতিল</button>':'')+'</div></form>';
+  '<div class="btns"><button class="btn" type="submit">সেভ করুন</button>'+(CA().loan||S.accounts.length>1?'<button class="btn2" type="button" data-a="cancel">বাতিল</button>':'')+'</div></form>'+
+  '<div style="text-align:center"><button class="btn2" type="button" data-a="devmodal">ডেভেলপার পরিচিতি</button></div>';
 }
 function mainView(){
   var L=CA().loan,T=todayN(),c=compute(T),sch=schedule(),emi=+L.emi||emiOf(+L.amount,+L.rate,+L.months);
@@ -265,7 +276,7 @@ function mainView(){
     '</div><div class="bar"><div style="width:'+pct.toFixed(1)+'%"></div></div><div class="note" style="margin-top:4px">'+pct.toFixed(1)+'% পরিশোধ হয়েছে'+(UI.saving?' · সেভ হচ্ছে…':'')+(artReady&&!ART&&!IS_APP?' · ⚠ এই ভিউতে স্থায়ীভাবে সেভ হবে না, শুধু এই ব্রাউজারে':'')+'</div></div>';
   h+='<form class="card" id="pay"><h2>কিস্তি জমা দিন</h2><div class="row"><div><label>তারিখ</label><input name="date" type="date" required value="'+ds(T)+'"></div><div><label>টাকার পরিমাণ (৳)</label><input name="amount" type="number" step="0.01" min="0.01" required value="'+r2(emi)+'"></div></div>'+
     '<div class="row1"><label>নোট (ঐচ্ছিক — যেমন রসিদ নং)</label><input name="note" maxlength="60"></div><button class="btn" type="submit"'+(UI.saving?' disabled':'')+'>+ জমা যোগ করুন</button></form>';
-  h+='<div class="tabs">'+tb('st','ব্যাংক স্টেটমেন্ট')+tb('sc','কিস্তির তালিকা')+tb('pl','জমার হিসাব')+tb('set','সেটিংস')+'</div>';
+  h+='<div class="tabs">'+tb('st','ব্যাংক স্টেটমেন্ট')+tb('sc','কিস্তির তালিকা')+tb('pl','জমার হিসাব')+tb('set','সেটিংস')+tb('dev','ডেভেলপার')+'</div>';
   if(UI.tab==='st'){
     h+='<div class="card"><h2>লোন অ্যাকাউন্ট স্টেটমেন্ট</h2><div class="tw"><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th class="n">ডেবিট (Dr)</th><th class="n">ক্রেডিট (Cr)</th><th class="n">ব্যালেন্স</th></tr></thead><tbody>';
     c.rows.forEach(function(r){h+='<tr class="'+r.cls+'"><td>'+fd(r.d)+'</td><td>'+esc(r.part)+(r.future?' <span class="pill p-up">ভবিষ্যৎ</span>':'')+(r.id?' <button class="btn2" style="padding:2px 8px;font-size:12px" data-a="editpay" data-id="'+esc(r.id)+'">✎ এডিট</button>':'')+'</td><td class="n">'+(r.dr?tk(r.dr):'')+'</td><td class="n cr">'+(r.cr?tk(r.cr):'')+'</td><td class="n">'+tk(r.bal)+(r.bal>0?' Dr':'')+'</td></tr>'});
@@ -284,6 +295,8 @@ function mainView(){
     h+='<div class="card plist"><h2>জমার হিসাব ('+ps.length+'টি)</h2>'+(ps.length?'':'<p class="muted">এখনো কোনো কিস্তি যোগ করা হয়নি।</p>');
     ps.forEach(function(p){h+='<div class="it"><div><b>'+tk(+p.amount)+'</b><div class="note">'+fd(dn(p.date))+(p.note?' · '+esc(p.note):'')+'</div></div><div class="btns"><button class="btn2" data-a="editpay" data-id="'+esc(p.id)+'">এডিট</button><button class="btnr" data-a="del" data-id="'+esc(p.id)+'">মুছুন</button></div></div>'});
     h+='</div>';
+  }else if(UI.tab==='dev'){
+    h+=devCard();
   }else{
     h+='<div class="card"><h2>সেটিংস</h2><div class="btns"><button class="btn2" data-a="edit">লোনের তথ্য পরিবর্তন</button><button class="btnr" data-a="reset">এই অ্যাকাউন্ট মুছুন</button><button class="btn2" data-a="newacc">+ নতুন অ্যাকাউন্ট</button></div></div>'+
       '<div class="card"><h2>ব্যাকআপ ও রিস্টোর</h2><p class="note" style="margin-top:0">সব অ্যাকাউন্টের তথ্য ব্যাকআপ নিয়ে রাখুন — নতুন ফোন বা অ্যাপে রিস্টোর করতে পারবেন।</p><div class="btns">'+(DL?'<button class="btn2" data-a="bfile">⬇ ব্যাকআপ ফাইল</button>':'')+'<button class="btn2" data-a="bcopy">ব্যাকআপ কোড কপি</button><button class="btn2" data-a="restore">রিস্টোর</button></div></div>';
@@ -297,6 +310,15 @@ function accBar(){
     chips+='<button class="chip'+(x.id===keep?' on':'')+'" data-a="acc" data-id="'+esc(x.id)+'"><span>'+esc(name)+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</button>'});
   UI.cur=keep;
   return '<div class="accbar"><div class="chips">'+chips+'<button class="chip add" data-a="newacc">+ নতুন অ্যাকাউন্ট</button></div>'+(n>1?'<div class="note" style="margin-top:4px">সব অ্যাকাউন্টে মোট বাকি: <b>'+tk(tot)+'</b></div>':'')+'</div>';
+}
+function devCard(){
+  return '<div class="card dev"><div class="av">AI</div><div class="dname">Md. Ashadul Islam</div>'+
+  '<div class="ddeg">B.Sc. (Engg.) in Computer Science and Engineering (CSE)<br>Hajee Mohammad Danesh Science and Technology University (HSTU), Dinajpur</div>'+
+  '<div class="dlist">'+
+  '<a class="ditem" href="mailto:ashadul.cse.hstu@gmail.com"><span class="dic">✉</span><span><small>ইমেইল</small>ashadul.cse.hstu@gmail.com</span></a>'+
+  '<a class="ditem" href="https://wa.me/8801750669727" target="_blank" rel="noopener"><span class="dic wa">✆</span><span><small>WhatsApp</small>01750669727</span></a>'+
+  '</div><div class="btns" style="justify-content:center;margin-top:10px"><button class="btn2" data-a="cpy" data-t="ashadul.cse.hstu@gmail.com">ইমেইল কপি</button><button class="btn2" data-a="cpy" data-t="01750669727">নম্বর কপি</button></div>'+
+  '<p class="note" style="text-align:center;margin-top:12px">লোন ট্র্যাকার — কিস্তি, সুদ ও বাকি টাকার হিসাব রাখার অ্যাপ।<br>যেকোনো সমস্যা বা পরামর্শে যোগাযোগ করুন।</p></div>';
 }
 function st(k,v,w){return '<div class="stat'+(w?' warn':'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
 function tb(id,t){return '<button data-tab="'+id+'" class="'+(UI.tab===id?'on':'')+'">'+t+'</button>'}
@@ -333,6 +355,9 @@ root.addEventListener('click',function(e){
   else if(a==='yes'){var fn=UI.confirm.fn;UI.confirm=null;fn()}
   else if(a==='no'){UI.confirm=null;render()}
   else if(a==='pdf'){makePdf()}
+  else if(a==='devmodal'){UI.devModal=true;render()}
+  else if(a==='closedev'){UI.devModal=false;render()}
+  else if(a==='cpy'){copyText(b.dataset.t)}
   else if(a==='bfile'){DL.save({filename:'loan-backup-'+ds(todayN())+'.json',data:backupJson()}).then(function(r){if(!IS_APP)flash('ব্যাকআপ সেভ হয়েছে')},dlErr)}
   else if(a==='bcopy'){copyText(backupJson(),'ব্যাকআপ কোড কপি হয়েছে')}
   else if(a==='restore'){UI.restore=true;render()}
