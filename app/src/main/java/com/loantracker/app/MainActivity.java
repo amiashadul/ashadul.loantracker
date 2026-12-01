@@ -57,6 +57,12 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
                 String scheme = u.getScheme();
+                if ("mailto".equals(scheme) || "tel".equals(scheme) || "whatsapp".equals(scheme)) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "অ্যাপ পাওয়া যায়নি", Toast.LENGTH_SHORT).show();
+                    }
+                    return true;
+                }
                 if ("http".equals(scheme) || "https".equals(scheme)) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                     return true;
